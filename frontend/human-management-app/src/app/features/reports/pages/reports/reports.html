@@ -1,0 +1,101 @@
+<div class="reports-container">
+  <h1 class="page-title">📊 Reportes Dinámicos</h1>
+  
+  <!-- Report Type Selector -->
+  <div class="report-selector">
+    <h2>Seleccione el tipo de reporte:</h2>
+    <div class="report-buttons">
+      <button class="report-btn employees" (click)="generateReport('EMPLOYEES')">
+        <span class="btn-icon">👥</span>
+        <span class="btn-text">Empleados</span>
+      </button>
+      
+      <button class="report-btn attendance" (click)="generateReport('ATTENDANCE')">
+        <span class="btn-icon">⏰</span>
+        <span class="btn-text">Asistencia</span>
+      </button>
+      
+      <button class="report-btn performance" (click)="generateReport('PERFORMANCE')">
+        <span class="btn-icon">📈</span>
+        <span class="btn-text">Desempeño</span>
+      </button>
+      
+      <button class="report-btn skills" (click)="generateReport('SKILLS')">
+        <span class="btn-icon">🎯</span>
+        <span class="btn-text">Habilidades</span>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Report Content -->
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Generando reporte...</p>
+    </div>
+  }
+  
+  @if (!loading() && currentReport()) {
+    <div class="report-content">
+      <!-- Report Header -->
+      <div class="report-header">
+        <div class="report-info">
+          <h2>{{ currentReport()!.title }}</h2>
+          <p class="generated-at">
+            Generado: {{ currentReport()!.generatedAt | date:'dd/MM/yyyy HH:mm' }}
+          </p>
+        </div>
+        
+        <div class="report-actions">
+          <button class="btn-action export" (click)="exportCSV()">
+            📥 Exportar CSV
+          </button>
+          <button class="btn-action print" (click)="print()">
+            🖨️ Imprimir
+          </button>
+        </div>
+      </div>
+      
+      <!-- Report Stats -->
+      <div class="report-stats">
+        <div class="stat">
+          <span class="stat-label">Total Registros:</span>
+          <span class="stat-value">{{ currentReport()!.data.length }}</span>
+        </div>
+      </div>
+      
+      <!-- Report Table -->
+      @if (currentReport()!.data.length === 0) {
+        <p class="no-data">No hay datos disponibles para este reporte</p>
+      } @else {
+        <div class="report-table">
+          <table>
+            <thead>
+              <tr>
+                @for (header of getHeaders(); track header) {
+                  <th>{{ header }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of currentReport()!.data; track $index) {
+                <tr>
+                  @for (header of getHeaders(); track header) {
+                    <td>{{ row[header] }}</td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  }
+  
+  @if (!loading() && !currentReport()) {
+    <div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <p>Seleccione un tipo de reporte para comenzar</p>
+    </div>
+  }
+</div>

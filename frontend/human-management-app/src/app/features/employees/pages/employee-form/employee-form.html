@@ -1,0 +1,158 @@
+<div class="employee-form-container">
+  <div class="form-header">
+    <h1>{{ isEditMode() ? '✏️ Editar Empleado' : '➕ Nuevo Empleado' }}</h1>
+  </div>
+  
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>{{ isEditMode() ? 'Cargando datos...' : 'Guardando...' }}</p>
+    </div>
+  }
+  
+  @if (errorMessage()) {
+    <div class="error-message">
+      ❌ {{ errorMessage() }}
+    </div>
+  }
+  
+  @if (!loading()) {
+    <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" class="employee-form">
+      <div class="form-grid">
+        <!-- Name -->
+        <div class="form-group">
+          <label for="name">Nombre *</label>
+          <input 
+            id="name"
+            type="text" 
+            formControlName="name"
+            [class.error]="hasError('name', 'required') || hasError('name', 'minlength')"
+            placeholder="Ingrese el nombre">
+          @if (hasError('name', 'required') || hasError('name', 'minlength')) {
+            <span class="error-text">{{ getErrorMessage('name') }}</span>
+          }
+        </div>
+        
+        <!-- Last Name -->
+        <div class="form-group">
+          <label for="lastName">Apellido *</label>
+          <input 
+            id="lastName"
+            type="text" 
+            formControlName="lastName"
+            [class.error]="hasError('lastName', 'required') || hasError('lastName', 'minlength')"
+            placeholder="Ingrese el apellido">
+          @if (hasError('lastName', 'required') || hasError('lastName', 'minlength')) {
+            <span class="error-text">{{ getErrorMessage('lastName') }}</span>
+          }
+        </div>
+        
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input 
+            id="email"
+            type="email" 
+            formControlName="email"
+            [class.error]="hasError('email', 'required') || hasError('email', 'email')"
+            placeholder="correo@ejemplo.com">
+          @if (hasError('email', 'required') || hasError('email', 'email')) {
+            <span class="error-text">{{ getErrorMessage('email') }}</span>
+          }
+        </div>
+        
+        <!-- Phone -->
+        <div class="form-group">
+          <label for="phone">Teléfono</label>
+          <input 
+            id="phone"
+            type="tel" 
+            formControlName="phone"
+            [class.error]="hasError('phone', 'pattern')"
+            placeholder="+573001234567">
+          @if (hasError('phone', 'pattern')) {
+            <span class="error-text">{{ getErrorMessage('phone') }}</span>
+          }
+        </div>
+        
+        <!-- Position -->
+        <div class="form-group">
+          <label for="position">Cargo *</label>
+          <input 
+            id="position"
+            type="text" 
+            formControlName="position"
+            [class.error]="hasError('position', 'required')"
+            placeholder="Ej: Desarrollador Senior">
+          @if (hasError('position', 'required')) {
+            <span class="error-text">{{ getErrorMessage('position') }}</span>
+          }
+        </div>
+        
+        <!-- Department -->
+        <div class="form-group">
+          <label for="department">Departamento *</label>
+          <input 
+            id="department"
+            type="text" 
+            formControlName="department"
+            [class.error]="hasError('department', 'required')"
+            placeholder="Ej: Recursos Humanos">
+          @if (hasError('department', 'required')) {
+            <span class="error-text">{{ getErrorMessage('department') }}</span>
+          }
+        </div>
+        
+        <!-- Hire Date -->
+        <div class="form-group">
+          <label for="hireDate">Fecha de Contratación *</label>
+          <input 
+            id="hireDate"
+            type="date" 
+            formControlName="hireDate"
+            [class.error]="hasError('hireDate', 'required')">
+          @if (hasError('hireDate', 'required')) {
+            <span class="error-text">{{ getErrorMessage('hireDate') }}</span>
+          }
+        </div>
+        
+        <!-- Salary -->
+        <div class="form-group">
+          <label for="salary">Salario *</label>
+          <input 
+            id="salary"
+            type="number" 
+            formControlName="salary"
+            [class.error]="hasError('salary', 'required') || hasError('salary', 'min')"
+            placeholder="0">
+          @if (hasError('salary', 'required') || hasError('salary', 'min')) {
+            <span class="error-text">{{ getErrorMessage('salary') }}</span>
+          }
+        </div>
+        
+        <!-- Status -->
+        <div class="form-group">
+          <label for="status">Estado</label>
+          <select id="status" formControlName="status">
+            @for (status of statusOptions; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="onCancel()">
+          Cancelar
+        </button>
+        <button 
+          type="submit" 
+          class="btn-submit"
+          [disabled]="loading()">
+          {{ isEditMode() ? 'Actualizar' : 'Crear' }} Empleado
+        </button>
+      </div>
+    </form>
+  }
+</div>

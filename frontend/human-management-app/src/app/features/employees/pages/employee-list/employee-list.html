@@ -1,0 +1,96 @@
+<div class="employee-list-container">
+  <!-- Header -->
+  <div class="header">
+    <h1>Gestión de Empleados</h1>
+    <button class="btn-primary" (click)="onAdd()">
+      + Agregar Empleado
+    </button>
+  </div>
+  
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input 
+      type="text" 
+      placeholder="Buscar empleado..." 
+      [value]="searchTerm()"
+      (input)="searchTerm.set($any($event.target).value)"
+      class="search-input">
+    <span class="employee-count">Total: {{ employeeCount() }} empleados</span>
+  </div>
+  
+  <!-- Loading State -->
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Cargando empleados...</p>
+    </div>
+  }
+  
+  <!-- Error State -->
+  @if (errorMessage()) {
+    <div class="error-message">
+      <p>❌ {{ errorMessage() }}</p>
+      <button (click)="onReload()">Reintentar</button>
+    </div>
+  }
+  
+  <!-- Employee List -->
+  @if (!loading() && !errorMessage()) {
+    <!-- Empty State -->
+    @if (filteredEmployees().length === 0) {
+      <div class="empty-state">
+        <p>👥 No se encontraron empleados</p>
+        <button (click)="onAdd()">Agregar Primer Empleado</button>
+      </div>
+    }
+    
+    <!-- Employee Grid -->
+    @if (filteredEmployees().length > 0) {
+      <div class="employee-grid">
+        @for (employee of filteredEmployees(); track trackByEmployeeId($index, employee)) {
+          <div class="employee-card">
+            <div class="card-header">
+              <h3>{{ employee.name }} {{ employee.lastName }}</h3>
+              <span class="status-badge" [class]="'status-' + employee.status.toLowerCase()">
+                {{ employee.status }}
+              </span>
+            </div>
+            
+            <div class="card-body">
+              <div class="info-row">
+                <span class="label">📧 Email:</span>
+                <span>{{ employee.email }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">💼 Cargo:</span>
+                <span>{{ employee.position }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">🏢 Departamento:</span>
+                <span>{{ employee.department }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">📞 Teléfono:</span>
+                <span>{{ employee.phone || 'N/A' }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">💰 Salario:</span>
+                <span>\${{ employee.salary | number:'1.0-0' }}</span>
+              </div>
+              <div class="info-row">
+                <span class="label">📅 Contratación:</span>
+                <span>{{ employee.hireDate | date:'dd/MM/yyyy' }}</span>
+              </div>
+            </div>
+            
+            <div class="card-actions">
+              <button class="btn-view" (click)="onView(employee)">Ver</button>
+              <button class="btn-edit" (click)="onEdit(employee)">Editar</button>
+              <button class="btn-delete" (click)="onDelete(employee)">Eliminar</button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

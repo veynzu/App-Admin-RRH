@@ -1,0 +1,105 @@
+<div class="attendance-container">
+  <h1 class="page-title">⏰ Control de Asistencia</h1>
+  
+  <!-- Success/Error Messages -->
+  @if (successMessage()) {
+    <div class="success-message">{{ successMessage() }}</div>
+  }
+  @if (errorMessage()) {
+    <div class="error-message">{{ errorMessage() }}</div>
+  }
+  
+  <!-- Check-in/Check-out Card -->
+  <div class="check-card">
+    <h2>📍 Marcación de Asistencia</h2>
+    
+    <div class="check-form">
+      <div class="form-group">
+        <label for="employee">Empleado:</label>
+        <select 
+          id="employee"
+          [value]="selectedEmployeeId()"
+          (change)="selectedEmployeeId.set(+$any($event.target).value); loadActiveAttendance(+$any($event.target).value)">
+          <option [value]="null">Seleccione un empleado</option>
+          @for (emp of employees(); track emp.id) {
+            <option [value]="emp.id">{{ emp.name }} {{ emp.lastName }}</option>
+          }
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="notes">Notas (opcional):</label>
+        <input 
+          id="notes"
+          type="text"
+          [value]="notes()"
+          (input)="notes.set($any($event.target).value)"
+          placeholder="Ej: Llegué tarde por tráfico">
+      </div>
+      
+      <div class="check-buttons">
+        @if (!activeAttendance()) {
+          <button class="btn-check-in" (click)="onCheckIn()">
+            ✅ Marcar Entrada
+          </button>
+        } @else {
+          <div class="active-info">
+            <p>⏱️ Entrada registrada: {{ activeAttendance().checkIn | date:'hh:mm a' }}</p>
+            <button class="btn-check-out" (click)="onCheckOut()">
+              🚪 Marcar Salida
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+  
+  <!-- Today's Attendances -->
+  <div class="attendances-card">
+    <h2>📋 Asistencias de Hoy</h2>
+    
+    @if (loading()) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Cargando...</p>
+      </div>
+    }
+    
+    @if (!loading() && todayAttendances().length === 0) {
+      <p class="no-data">No hay registros de asistencia para hoy</p>
+    }
+    
+    @if (!loading() && todayAttendances().length > 0) {
+      <div class="attendance-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Empleado</th>
+              <th>Entrada</th>
+              <th>Salida</th>
+              <th>Horas</th>
+              <th>Estado</th>
+              <th>Notas</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (att of todayAttendances(); track trackById($index, att)) {
+              <tr>
+                <td>{{ att.employeeName }}</td>
+                <td>{{ att.checkIn | date:'hh:mm a' }}</td>
+                <td>{{ att.checkOut ? (att.checkOut | date:'hh:mm a') : '-' }}</td>
+                <td>{{ att.workedHours || '-' }}</td>
+                <td>
+                  <span class="status-badge" [class]="'status-' + att.status.toLowerCase()">
+                    {{ getStatusLabel(att.status) }}
+                  </span>
+                </td>
+                <td class="notes-cell">{{ att.notes || '-' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

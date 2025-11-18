@@ -1,0 +1,109 @@
+<div class="skills-container">
+  <h1 class="page-title">🎯 Matriz de Habilidades</h1>
+  
+  <!-- Filters -->
+  <div class="filters-card">
+    <div class="filter-group">
+      <label for="typeFilter">Tipo:</label>
+      <select 
+        id="typeFilter"
+        [value]="selectedType()"
+        (change)="selectedType.set($any($event.target).value || null)">
+        <option [value]="null">Todos los tipos</option>
+        <option value="TECHNICAL">Técnicas</option>
+        <option value="SOFT">Blandas</option>
+        <option value="LANGUAGE">Idiomas</option>
+        <option value="CERTIFICATION">Certificaciones</option>
+      </select>
+    </div>
+    
+    <div class="filter-group">
+      <label for="empFilter">Empleado:</label>
+      <select 
+        id="empFilter"
+        [value]="selectedEmployeeId()"
+        (change)="selectedEmployeeId.set($any($event.target).value ? +$any($event.target).value : null)">
+        <option [value]="null">Todos los empleados</option>
+        @for (emp of employees(); track emp.id) {
+          <option [value]="emp.id">{{ emp.name }} {{ emp.lastName }}</option>
+        }
+      </select>
+    </div>
+  </div>
+  
+  <!-- Statistics -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">📚</div>
+      <div class="stat-info">
+        <h3>Total Habilidades</h3>
+        <p class="stat-number">{{ totalSkills() }}</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-info">
+        <h3>Nivel Experto</h3>
+        <p class="stat-number">{{ expertSkills() }}</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Skills Matrix -->
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Cargando habilidades...</p>
+    </div>
+  }
+  
+  @if (!loading() && filteredSkills().length === 0) {
+    <div class="no-data">
+      <p>🎯 No hay habilidades registradas</p>
+    </div>
+  }
+  
+  @if (!loading() && filteredSkills().length > 0) {
+    <div class="skills-grid">
+      @for (skill of filteredSkills(); track trackById($index, skill)) {
+        <div class="skill-card">
+          <div class="skill-header">
+            <span class="type-badge" [class]="'type-' + skill.type.toLowerCase()">
+              {{ getTypeLabel(skill.type) }}
+            </span>
+            <span class="level-badge" [class]="'level-' + skill.level.toLowerCase()">
+              {{ getLevelLabel(skill.level) }}
+            </span>
+          </div>
+          
+          <div class="skill-body">
+            <h3 class="skill-name">{{ skill.skillName }}</h3>
+            
+            <div class="employee-info">
+              <span class="employee-icon">👤</span>
+              <span>{{ skill.employeeName }}</span>
+            </div>
+            
+            @if (skill.trainingRecommendations) {
+              <p class="skill-description">{{ skill.trainingRecommendations }}</p>
+            }
+            
+            @if (skill.acquiredDate) {
+              <div class="experience">
+                <span class="experience-icon">📅</span>
+                <span>Adquirida: {{ skill.acquiredDate | date:'dd/MM/yyyy' }}</span>
+              </div>
+            }
+            
+            @if (skill.certifications) {
+              <div class="certification-date">
+                <span class="cert-icon">🏆</span>
+                <span>Certificaciones: {{ skill.certifications }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

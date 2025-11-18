@@ -1,0 +1,231 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <div>
+      <h1 class="dashboard-title">📊 Dashboard</h1>
+      <p class="welcome-message">Bienvenido, {{ currentUser()?.username }}</p>
+    </div>
+    <button class="btn-refresh" (click)="loadAllData()">🔄 Actualizar</button>
+  </div>
+  
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Cargando estadísticas...</p>
+    </div>
+  }
+  
+  @if (!loading()) {
+    <!-- Employee Statistics -->
+    <section class="dashboard-section">
+      <h2 class="section-title">👥 Empleados</h2>
+      <div class="stats-grid">
+        <div class="stat-card primary" (click)="navigateTo('/employees')">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info">
+            <p class="stat-label">Total Empleados</p>
+            <p class="stat-value">{{ totalEmployees() }}</p>
+          </div>
+        </div>
+        
+        <div class="stat-card success">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <p class="stat-label">Activos</p>
+            <p class="stat-value">{{ activeEmployees() }}</p>
+          </div>
+        </div>
+        
+        <div class="stat-card warning">
+          <div class="stat-icon">🏖️</div>
+          <div class="stat-info">
+            <p class="stat-label">En Licencia</p>
+            <p class="stat-value">{{ onLeaveEmployees() }}</p>
+          </div>
+        </div>
+        
+        <div class="stat-card danger">
+          <div class="stat-icon">❌</div>
+          <div class="stat-info">
+            <p class="stat-label">Inactivos</p>
+            <p class="stat-value">{{ inactiveEmployees() }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Attendance Statistics -->
+    <section class="dashboard-section">
+      <h2 class="section-title">⏰ Asistencia de Hoy</h2>
+      <div class="stats-grid">
+        <div class="stat-card info" (click)="navigateTo('/attendance')">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <p class="stat-label">Presentes</p>
+            <p class="stat-value">{{ presentToday() }}</p>
+          </div>
+        </div>
+        
+        <div class="stat-card warning">
+          <div class="stat-icon">⏱️</div>
+          <div class="stat-info">
+            <p class="stat-label">Tardanzas</p>
+            <p class="stat-value">{{ lateToday() }}</p>
+          </div>
+        </div>
+        
+        <div class="stat-card success">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <p class="stat-label">% Asistencia</p>
+            <p class="stat-value">{{ attendanceRate() }}%</p>
+          </div>
+        </div>
+        
+        <div class="stat-card primary">
+          <div class="stat-icon">📅</div>
+          <div class="stat-info">
+            <p class="stat-label">Total Registros</p>
+            <p class="stat-value">{{ attendances().length }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Performance Statistics -->
+    <section class="dashboard-section">
+      <h2 class="section-title">📈 Desempeño</h2>
+      <div class="stats-grid">
+        <div class="stat-card primary" (click)="navigateTo('/performance')">
+          <div class="stat-icon">📋</div>
+          <div class="stat-info">
+            <p class="stat-label">Evaluaciones</p>
+            <p class="stat-value">{{ performances().length }}</p>
+          </div>
+        </div>
+        
+        <div class="stat-card success">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-info">
+            <p class="stat-label">Promedio</p>
+            <p class="stat-value">{{ averagePerformance() }}/100</p>
+          </div>
+        </div>
+        
+        <div class="stat-card success">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-info">
+            <p class="stat-label">Excelentes</p>
+            <p class="stat-value">{{ excellentPerformances() }}</p>
+          </div>
+        </div>
+        
+        <div class="stat-card warning">
+          <div class="stat-icon">⚠️</div>
+          <div class="stat-info">
+            <p class="stat-label">A Mejorar</p>
+            <p class="stat-value">{{ needsImprovementCount() }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Skills Statistics -->
+    <section class="dashboard-section">
+      <h2 class="section-title">🎯 Habilidades</h2>
+      <div class="stats-grid">
+        <div class="stat-card primary" (click)="navigateTo('/skills')">
+          <div class="stat-icon">📚</div>
+          <div class="stat-info">
+            <p class="stat-label">Total Habilidades</p>
+            <p class="stat-value">{{ totalSkills() }}</p>
+          </div>
+        </div>
+        
+        <div class="stat-card success">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-info">
+            <p class="stat-label">Nivel Experto</p>
+            <p class="stat-value">{{ expertSkills() }}</p>
+          </div>
+        </div>
+        
+        <div class="stat-card info">
+          <div class="stat-icon">💻</div>
+          <div class="stat-info">
+            <p class="stat-label">Técnicas</p>
+            <p class="stat-value">{{ technicalSkills() }}</p>
+          </div>
+        </div>
+        
+        <div class="stat-card warning">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <p class="stat-label">Por Empleado</p>
+            <p class="stat-value">{{ activeEmployees() > 0 ? (totalSkills() / activeEmployees()).toFixed(1) : 0 }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Department Distribution -->
+    <section class="dashboard-section">
+      <h2 class="section-title">🏢 Distribución por Departamento</h2>
+      <div class="department-grid">
+        @for (dept of departments(); track dept.name) {
+          <div class="department-card">
+            <div class="dept-name">{{ dept.name }}</div>
+            <div class="dept-count">{{ dept.count }} empleado{{ dept.count !== 1 ? 's' : '' }}</div>
+            <div class="dept-bar">
+              <div class="dept-fill" [style.width.%]="(dept.count / totalEmployees()) * 100"></div>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+    
+    <!-- Two Columns Layout -->
+    <div class="two-columns">
+      <!-- Top Performers -->
+      <section class="dashboard-section">
+        <h2 class="section-title">🏆 Mejores Desempeños</h2>
+        @if (topPerformers().length === 0) {
+          <p class="no-data">No hay evaluaciones registradas</p>
+        } @else {
+          <div class="performers-list">
+            @for (perf of topPerformers(); track trackById($index, perf)) {
+              <div class="performer-item">
+                <div class="performer-rank">{{ $index + 1 }}</div>
+                <div class="performer-info">
+                  <p class="performer-name">{{ perf.employeeName }}</p>
+                  <p class="performer-period">{{ perf.period }}</p>
+                </div>
+                <div class="performer-score">{{ perf.overallScore }}/100</div>
+              </div>
+            }
+          </div>
+        }
+      </section>
+      
+      <!-- Recent Hires -->
+      <section class="dashboard-section">
+        <h2 class="section-title">🆕 Contrataciones Recientes</h2>
+        @if (recentHires().length === 0) {
+          <p class="no-data">No hay empleados registrados</p>
+        } @else {
+          <div class="hires-list">
+            @for (emp of recentHires(); track trackById($index, emp)) {
+              <div class="hire-item">
+                <div class="hire-info">
+                  <p class="hire-name">{{ emp.name }} {{ emp.lastName }}</p>
+                  <p class="hire-position">{{ emp.position }}</p>
+                  <p class="hire-department">{{ emp.department }}</p>
+                </div>
+                <div class="hire-date">{{ emp.hireDate | date:'dd/MM/yyyy' }}</div>
+              </div>
+            }
+          </div>
+        }
+      </section>
+    </div>
+  }
+</div>

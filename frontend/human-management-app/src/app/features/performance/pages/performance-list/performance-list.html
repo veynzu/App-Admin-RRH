@@ -1,0 +1,125 @@
+<div class="performance-container">
+  <h1 class="page-title">📈 Evaluación de Desempeño</h1>
+  
+  <!-- Filter -->
+  <div class="filter-card">
+    <label for="empFilter">Filtrar por empleado:</label>
+    <select 
+      id="empFilter"
+      [value]="selectedEmployeeId()"
+      (change)="selectedEmployeeId.set($any($event.target).value ? +$any($event.target).value : null)">
+      <option [value]="null">Todos los empleados</option>
+      @for (emp of employees(); track emp.id) {
+        <option [value]="emp.id">{{ emp.name }} {{ emp.lastName }}</option>
+      }
+    </select>
+  </div>
+  
+  <!-- Statistics -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">📊</div>
+      <div class="stat-info">
+        <h3>Evaluaciones</h3>
+        <p class="stat-number">{{ filteredPerformances().length }}</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-info">
+        <h3>Promedio General</h3>
+        <p class="stat-number">{{ averageScore() }} / 100</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Performance List -->
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Cargando evaluaciones...</p>
+    </div>
+  }
+  
+  @if (!loading() && filteredPerformances().length === 0) {
+    <div class="no-data">
+      <p>📋 No hay evaluaciones registradas</p>
+    </div>
+  }
+  
+  @if (!loading() && filteredPerformances().length > 0) {
+    <div class="performance-grid">
+      @for (perf of filteredPerformances(); track trackById($index, perf)) {
+        <div class="performance-card">
+          <div class="card-header">
+            <h3>{{ perf.employeeName }}</h3>
+            <span class="period-badge">{{ perf.period }}</span>
+          </div>
+          
+          <div class="card-body">
+            <div class="overall-score">
+              <span class="score-label">Puntaje General:</span>
+              <span class="score-value">{{ perf.overallScore }}/100</span>
+              <span class="level-badge" [class]="'level-' + perf.level.toLowerCase()">
+                {{ getLevelLabel(perf.level) }}
+              </span>
+            </div>
+            
+            <div class="indicators">
+              <div class="indicator">
+                <span class="indicator-label">💼 Productividad:</span>
+                <div class="progress-bar">
+                  <div class="progress-fill" [style.width.%]="perf.productivity"></div>
+                  <span class="progress-text">{{ perf.productivity }}</span>
+                </div>
+              </div>
+              
+              <div class="indicator">
+                <span class="indicator-label">⭐ Calidad:</span>
+                <div class="progress-bar">
+                  <div class="progress-fill" [style.width.%]="perf.quality"></div>
+                  <span class="progress-text">{{ perf.quality }}</span>
+                </div>
+              </div>
+              
+              <div class="indicator">
+                <span class="indicator-label">⏰ Puntualidad:</span>
+                <div class="progress-bar">
+                  <div class="progress-fill" [style.width.%]="perf.punctuality"></div>
+                  <span class="progress-text">{{ perf.punctuality }}</span>
+                </div>
+              </div>
+              
+              <div class="indicator">
+                <span class="indicator-label">🤝 Trabajo en Equipo:</span>
+                <div class="progress-bar">
+                  <div class="progress-fill" [style.width.%]="perf.teamwork"></div>
+                  <span class="progress-text">{{ perf.teamwork }}</span>
+                </div>
+              </div>
+            </div>
+            
+            @if (perf.strengths) {
+              <div class="feedback">
+                <strong>✅ Fortalezas:</strong>
+                <p>{{ perf.strengths }}</p>
+              </div>
+            }
+            
+            @if (perf.improvementAreas) {
+              <div class="feedback">
+                <strong>🎯 Áreas de Mejora:</strong>
+                <p>{{ perf.improvementAreas }}</p>
+              </div>
+            }
+            
+            <div class="evaluator">
+              <span>👤 Evaluador: {{ perf.evaluatorName }}</span>
+              <span>📅 {{ perf.evaluationDate | date:'dd/MM/yyyy' }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

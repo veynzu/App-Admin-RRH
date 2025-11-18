@@ -1,0 +1,310 @@
+.reports-container {
+  padding: 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+  
+  .page-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 24px;
+  }
+  
+  .report-selector {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 24px;
+    
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #333;
+      margin: 0 0 24px 0;
+    }
+    
+    .report-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      
+      .report-btn {
+        padding: 24px;
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+        background: white;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        
+        .btn-icon {
+          font-size: 48px;
+        }
+        
+        .btn-text {
+          font-size: 16px;
+          font-weight: 600;
+          color: #333;
+        }
+        
+        &:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        &.employees {
+          &:hover {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+          }
+        }
+        
+        &.attendance {
+          &:hover {
+            border-color: #4caf50;
+            background: linear-gradient(135deg, #4caf5020 0%, #45a04920 100%);
+          }
+        }
+        
+        &.performance {
+          &:hover {
+            border-color: #ff9800;
+            background: linear-gradient(135deg, #ff980020 0%, #f5790020 100%);
+          }
+        }
+        
+        &.skills {
+          &:hover {
+            border-color: #2196f3;
+            background: linear-gradient(135deg, #2196f320 0%, #1976d220 100%);
+          }
+        }
+      }
+    }
+  }
+  
+  .loading {
+    background: white;
+    border-radius: 12px;
+    padding: 80px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #667eea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+  }
+  
+  .empty-state {
+    background: white;
+    border-radius: 12px;
+    padding: 80px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    .empty-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+    
+    p {
+      font-size: 18px;
+      color: #999;
+    }
+  }
+  
+  .report-content {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f0f0f0;
+      
+      .report-info {
+        h2 {
+          font-size: 24px;
+          font-weight: 600;
+          color: #333;
+          margin: 0 0 8px 0;
+        }
+        
+        .generated-at {
+          font-size: 14px;
+          color: #999;
+          margin: 0;
+        }
+      }
+      
+      .report-actions {
+        display: flex;
+        gap: 12px;
+        
+        .btn-action {
+          padding: 12px 24px;
+          border: none;
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.2s;
+          white-space: nowrap;
+          
+          &.export {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            
+            &:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+            }
+          }
+          
+          &.print {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            
+            &:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+            }
+          }
+        }
+      }
+      
+      @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 16px;
+        
+        .report-actions {
+          width: 100%;
+          
+          .btn-action {
+            flex: 1;
+          }
+        }
+      }
+    }
+    
+    .report-stats {
+      background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 24px;
+      
+      .stat {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        
+        .stat-label {
+          font-weight: 600;
+          color: #333;
+        }
+        
+        .stat-value {
+          font-size: 24px;
+          font-weight: 700;
+          color: #667eea;
+        }
+      }
+    }
+    
+    .no-data {
+      text-align: center;
+      padding: 60px;
+      color: #999;
+      font-size: 18px;
+    }
+    
+    .report-table {
+      overflow-x: auto;
+      
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        
+        thead {
+          tr {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            
+            th {
+              padding: 16px 12px;
+              text-align: left;
+              font-weight: 600;
+              color: white;
+              white-space: nowrap;
+              
+              &:first-child {
+                border-top-left-radius: 8px;
+              }
+              
+              &:last-child {
+                border-top-right-radius: 8px;
+              }
+            }
+          }
+        }
+        
+        tbody {
+          tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s;
+            
+            &:hover {
+              background-color: #f9f9f9;
+            }
+            
+            &:last-child {
+              border-bottom: none;
+            }
+            
+            td {
+              padding: 14px 12px;
+              color: #666;
+              font-size: 14px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@media print {
+  .report-selector,
+  .report-actions {
+    display: none !important;
+  }
+  
+  .reports-container {
+    padding: 0;
+  }
+  
+  .report-content {
+    box-shadow: none;
+    padding: 20px;
+  }
+}
+

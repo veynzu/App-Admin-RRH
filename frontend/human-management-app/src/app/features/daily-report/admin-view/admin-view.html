@@ -1,0 +1,94 @@
+<div class="admin-reports-container">
+  <h1 class="page-title">📋 Reportes Diarios de Empleados</h1>
+  
+  <!-- Filters -->
+  <div class="filters-card">
+    <div class="filter-group">
+      <label for="dateFilter">Período:</label>
+      <select 
+        id="dateFilter"
+        [value]="selectedDate()"
+        (change)="selectedDate.set($any($event.target).value); loadReports()">
+        <option value="today">Hoy</option>
+        <option value="all">Todos los reportes</option>
+      </select>
+    </div>
+    
+    <div class="filter-group">
+      <label for="empFilter">Empleado:</label>
+      <select 
+        id="empFilter"
+        [value]="selectedEmployeeId()"
+        (change)="selectedEmployeeId.set($any($event.target).value ? +$any($event.target).value : null)">
+        <option [value]="null">Todos los empleados</option>
+        @for (emp of employees(); track emp.id) {
+          <option [value]="emp.id">{{ emp.name }} {{ emp.lastName }}</option>
+        }
+      </select>
+    </div>
+  </div>
+  
+  <!-- Statistics -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">📝</div>
+      <div class="stat-info">
+        <h3>Total Reportes</h3>
+        <p class="stat-number">{{ totalReports() }}</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">👥</div>
+      <div class="stat-info">
+        <h3>Empleados Activos</h3>
+        <p class="stat-number">{{ uniqueEmployees() }}</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Reports List -->
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Cargando reportes...</p>
+    </div>
+  }
+  
+  @if (!loading() && filteredReports().length === 0) {
+    <div class="no-data">
+      <p>📋 No hay reportes para mostrar</p>
+    </div>
+  }
+  
+  @if (!loading() && filteredReports().length > 0) {
+    <div class="reports-grid">
+      @for (report of filteredReports(); track trackById($index, report)) {
+        <div class="report-card">
+          <div class="report-header">
+            <div class="employee-info">
+              <span class="employee-icon">👤</span>
+              <span class="employee-name">{{ report.employeeName }}</span>
+            </div>
+            <div class="report-date">
+              📅 {{ report.reportDate | date:'dd/MM/yyyy' }}
+              <br>
+              ⏰ {{ report.submittedAt | date:'HH:mm' }}
+            </div>
+          </div>
+          
+          <div class="report-body">
+            <div class="report-subject">
+              <strong>Asunto:</strong>
+              <p>{{ report.subject }}</p>
+            </div>
+            
+            <div class="report-description">
+              <strong>Descripción:</strong>
+              <p>{{ report.description }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

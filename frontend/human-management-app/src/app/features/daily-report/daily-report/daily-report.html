@@ -1,0 +1,90 @@
+<div class="daily-report-container">
+  <div class="report-header">
+    <h1 class="page-title">📝 Reporte Diario de Trabajo</h1>
+    <p class="welcome">Hola, <strong>{{ currentUser()?.username }}</strong></p>
+  </div>
+  
+  <!-- Success/Error Messages -->
+  @if (successMessage()) {
+    <div class="success-message">{{ successMessage() }}</div>
+  }
+  @if (errorMessage()) {
+    <div class="error-message">{{ errorMessage() }}</div>
+  }
+  
+  <!-- Formulario de Reporte -->
+  <div class="report-card">
+    <h2>Enviar Reporte de Hoy</h2>
+    <p class="instructions">Completa los siguientes campos para reportar tu trabajo del día:</p>
+    
+    <form [formGroup]="reportForm" (ngSubmit)="onSubmit()">
+      <!-- Campo: Asunto -->
+      <div class="form-group">
+        <label for="subject">
+          <span class="label-text">Asunto <span class="required">*</span></span>
+        </label>
+        <input 
+          id="subject"
+          type="text"
+          formControlName="subject"
+          placeholder="Ej: Desarrollo de módulo de reportes"
+          [class.error]="hasError('subject', 'required') || hasError('subject', 'minlength')">
+        @if (hasError('subject', 'required') || hasError('subject', 'minlength')) {
+          <span class="error-text">{{ getErrorMessage('subject') }}</span>
+        }
+      </div>
+      
+      <!-- Campo: Descripción -->
+      <div class="form-group">
+        <label for="description">
+          <span class="label-text">Descripción del Trabajo <span class="required">*</span></span>
+        </label>
+        <textarea 
+          id="description"
+          formControlName="description"
+          rows="8"
+          placeholder="Describe detalladamente las actividades realizadas hoy..."
+          [class.error]="hasError('description', 'required') || hasError('description', 'minlength')">
+        </textarea>
+        @if (hasError('description', 'required') || hasError('description', 'minlength')) {
+          <span class="error-text">{{ getErrorMessage('description') }}</span>
+        }
+      </div>
+      
+      <!-- Botón Enviar -->
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn-submit"
+          [disabled]="loading()">
+          @if (loading()) {
+            <span class="spinner"></span>
+            <span>Enviando...</span>
+          } @else {
+            <span>📤 Enviar Reporte</span>
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+  
+  <!-- Historial de Reportes de Hoy -->
+  @if (todayReports().length > 0) {
+    <div class="history-card">
+      <h2>📋 Reportes Enviados Hoy</h2>
+      <div class="reports-list">
+        @for (report of todayReports(); track report.id) {
+          <div class="report-item">
+            <div class="report-time">⏰ {{ report.submittedAt | date:'dd/MM/yyyy HH:mm' }}</div>
+            <div class="report-subject">
+              <strong>Asunto:</strong> {{ report.subject }}
+            </div>
+            <div class="report-description">
+              <strong>Descripción:</strong> {{ report.description }}
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
